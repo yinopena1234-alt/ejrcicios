@@ -1,0 +1,134 @@
+Algoritmo Ejercicio01
+		Definir n, factorial, i Como Entero
+		Escribir "Ingresa un número:"
+		Leer n
+		
+		factorial <- 1
+		Para i <- 1 Hasta n Con Paso 1
+			factorial <- factorial * i
+		Fin Para
+		
+		Escribir "El factorial de ", n, " es: ", factorial
+FinAlgoritmo	
+
+Algoritmo ejercicio02
+		Definir num1, num2, i, contador Como Entero
+		contador <- 0
+		
+		Escribir "Ingresa el primer número:"
+		Leer num1
+		Escribir "Ingresa el segundo número:"
+		Leer num2
+		
+		Si num1 > num2 Entonces
+			Definir temp Como Entero
+			temp <- num1
+			num1 <- num2
+			num2 <- temp
+		FinSi
+
+		Ejercicio02
+		Para i <- num1 Hasta num2 Con Paso 1
+			Si (i mod 3) = 0 Entonces
+				contador <- contador + 1
+				Si (contador mod 2) = 1 Entonces
+					Escribir i
+				FinSi
+			FinSi
+		Fin Para
+Finalgoritmo
+
+
+Algoritmo Ejercicio03
+
+		Definir num1, num2, i, contador, suma Como Entero
+		suma <- 0
+		contador <- 0
+		
+		Escribir "Ingresa el primer número:"
+		Leer num1
+		Escribir "Ingresa el segundo número:"
+		Leer num2
+		
+		Si num1 > num2 Entonces
+			Definir temp Como Entero
+			temp <- num1
+			num1 <- num2
+			num2 <- temp
+		FinSi
+		
+		contador <- 0
+		Para i <- num1 Hasta num2 Con Paso 1
+			Si (i mod 2) = 0 Entonces
+				contador <- contador + 1
+				Si (contador mod 2) = 1 Entonces
+					Escribir i
+					suma <- suma + i
+				FinSi
+			FinSi
+		Fin Para
+		
+		Escribir "La suma de los números pares impresos es: ", suma
+		Escribir "Cantidad de números pares impresos: ", (contador + (contador mod 2))
+FinAlgoritmo
+
+Algoritmo Ejercicio04
+    Definir cantidad, i, longitudActual, maxLongitud, posicionMax Como Entero
+    Definir frase, fraseMayor Como Cadena
+	
+    maxLongitud <- 0
+    posicionMax <- 0
+	
+    Escribir "¿Cuántas frases quieres ingresar?"
+    Leer cantidad
+	
+    Para i <- 1 Hasta cantidad Con Paso 1
+        Escribir "Ingresa la frase ", i, ":"
+        Leer frase
+        longitudActual <- Longitud(frase)
+		
+        Si longitudActual > maxLongitud Entonces
+            maxLongitud <- longitudActual
+            fraseMayor <- frase
+            posicionMax <- i
+        FinSi
+    Fin Para
+	
+    Escribir "La frase de mayor longitud es: ", fraseMayor
+    Escribir "Y ocupa la posición: ", posicionMax
+FinAlgoritmo
+
+Algoritmo Ejercicio05
+	// Programa para imprimir letras de una frase alternando entre el final y el inicio
+	Escribir "=== Imprimir frase de forma alternativa ==="
+	Escribir "Ingresa la frase a procesar:"
+	Leer frase
+	
+	// Variables de control
+	pos_inicial <- 1
+	pos_final <- Longitud(frase)
+	contador_caracteres <- Longitud(frase)  // Total de caracteres a recorrer
+	paso <- 1  // Para alternar entre posiciones
+	
+	// Mensaje de salida inicial
+	Escribir "Frase original: ", frase
+	Escribir "Frase en forma alternativa (final-inicial):"
+	
+	// Ciclo para recorrer y mostrar caracteres alternadamente
+	Mientras paso <= contador_caracteres Hacer
+		// Alternar entre posición final e inicial
+		Si (paso Mod 2) = 1 Entonces  // Pasos impares: tomar del final
+			Escribir Subcadena(frase, pos_final, 1), sinSaltarLinea
+			pos_final <- pos_final - 1
+		Sino  // Pasos pares: tomar del inicio
+			Escribir Subcadena(frase, pos_inicial, 1), sinSaltarLinea
+			pos_inicial <- pos_inicial + 1
+		FinSi
+		paso <- paso + 1
+	FinMientras
+	
+	// Salto de línea final para orden
+	Escribir ""
+FinAlgoritmo
+
+
